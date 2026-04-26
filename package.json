@@ -1,0 +1,27 @@
+{
+  "name": "hospital-management-system",
+  "version": "1.0.0",
+  "description": "A database-driven web application to manage hospital operations",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "hospital",
+    "management",
+    "mongodb",
+    "express",
+    "nodejs"
+  ],
+  "author": "Kanai Das",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
