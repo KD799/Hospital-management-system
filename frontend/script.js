@@ -1,6 +1,7 @@
 // Hospital Management System - Frontend JavaScript
 
-const API_BASE = 'http://localhost:5000/api';
+// Dynamic API base URL - works locally and on Render
+const API_BASE = window.location.origin + '/api';
 
 // ==================== Tab Navigation ====================
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -132,8 +133,6 @@ async function deletePatient(id) {
 document.getElementById('patientFormData').addEventListener('submit', async (e) => {
   e.preventDefault();
   
-  alert('Form submitted! Processing...');
-  
   const submitBtn = e.target.querySelector('button[type="submit"]');
   const originalText = submitBtn.textContent;
   submitBtn.textContent = 'Saving...';
@@ -148,14 +147,9 @@ document.getElementById('patientFormData').addEventListener('submit', async (e) 
     address: document.getElementById('patientAddress').value
   };
   
-  alert('Sending data: ' + JSON.stringify(patientData));
-  
   try {
     const url = id ? `${API_BASE}/patients/${id}` : `${API_BASE}/patients`;
     const method = id ? 'PUT' : 'POST';
-    
-    console.log('Sending request to:', url, 'with method:', method);
-    console.log('Data:', patientData);
     
     const response = await fetch(url, {
       method: method,
@@ -164,7 +158,6 @@ document.getElementById('patientFormData').addEventListener('submit', async (e) 
     });
     
     const result = await response.json();
-    console.log('Response:', result);
     
     if (response.ok) {
       alert(id ? '✅ Patient updated successfully' : '✅ Patient added successfully');
@@ -259,8 +252,6 @@ async function deleteDoctor(id) {
 document.getElementById('doctorFormData').addEventListener('submit', async (e) => {
   e.preventDefault();
   
-  alert('Doctor form submitted! Processing...');
-  
   const submitBtn = e.target.querySelector('button[type="submit"]');
   const originalText = submitBtn.textContent;
   submitBtn.textContent = 'Saving...';
@@ -273,14 +264,9 @@ document.getElementById('doctorFormData').addEventListener('submit', async (e) =
     phone: document.getElementById('doctorPhone').value
   };
   
-  alert('Sending data: ' + JSON.stringify(doctorData));
-  
   try {
     const url = id ? `${API_BASE}/doctors/${id}` : `${API_BASE}/doctors`;
     const method = id ? 'PUT' : 'POST';
-    
-    console.log('Sending request to:', url, 'with method:', method);
-    console.log('Data:', doctorData);
     
     const response = await fetch(url, {
       method: method,
@@ -289,7 +275,6 @@ document.getElementById('doctorFormData').addEventListener('submit', async (e) =
     });
     
     const result = await response.json();
-    console.log('Response:', result);
     
     if (response.ok) {
       alert(id ? '✅ Doctor updated successfully' : '✅ Doctor added successfully');

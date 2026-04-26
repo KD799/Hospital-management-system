@@ -9,8 +9,12 @@ const doctorRoutes = require('./routes/doctorRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
 
 const app = express();
-const PORT = 5000;
-const MONGODB_URI = 'mongodb://127.0.0.1:27017/hospitalDB';
+
+// Get PORT from environment variable (Render provides this)
+const PORT = process.env.PORT || 5000;
+
+// Get MongoDB URI from environment variable or use local default
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/hospitalDB';
 
 // Middleware
 app.use(cors({
